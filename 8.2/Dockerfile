@@ -2,6 +2,8 @@ FROM composer/composer:2.11.3-bin AS composer
 
 FROM wordpress:cli-3.0.1 AS wp-cli
 
+FROM ghcr.io/php/pie:1.6.3-bin AS pie
+
 FROM php:8.2.36-fpm
 
 LABEL org.opencontainers.image.title="PHP-FPM"
@@ -42,13 +44,14 @@ RUN apt-get update && apt-get install -y \
 #php-ext pgsql
     libpq-dev
 
+COPY --from=pie /pie /usr/bin/pie
+
 RUN docker-php-ext-configure gd --enable-gd --with-webp --with-jpeg \
     && docker-php-ext-configure exif \
     && docker-php-ext-configure intl \
     && docker-php-ext-install gd exif intl mysqli pdo_mysql zip pgsql pdo_pgsql
 
-RUN pecl install xdebug-3.5.0 \
-    && docker-php-ext-enable xdebug
+RUN pie install xdebug/xdebug:3.5.0
 
 COPY xdebug.ini $PHP_INI_DIR/conf.d/xdebug.ini
 COPY php.ini $PHP_INI_DIR/php.ini
