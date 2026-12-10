@@ -1,6 +1,6 @@
 FROM composer/composer:2.11.3-bin AS composer
 
-FROM wordpress:cli-2.12.0 AS wp-cli
+FROM wordpress:cli-3.0.1 AS wp-cli
 
 FROM php:8.3.37-fpm
 
