@@ -2,7 +2,7 @@ FROM composer/composer:2.11.3-bin AS composer
 
 FROM wordpress:cli-3.0.1 AS wp-cli
 
-FROM ghcr.io/php/pie:1.6.3-bin AS pie
+FROM ghcr.io/php/pie:1.6.4-bin AS pie
 
 FROM php:8.3.37-fpm
 
