@@ -1,4 +1,4 @@
-FROM composer/composer:2.11.3-bin AS composer
+FROM composer/composer:2.11.4-bin AS composer
 
 FROM wordpress:cli-3.0.1 AS wp-cli
 
