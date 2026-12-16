@@ -42,14 +42,17 @@ RUN apt-get update && apt-get install -y \
 # https://symfony.com/blog/fast-smart-flex-recipe-upgrades-with-recipes-update#hello-recipes-update
     git \
 #php-ext pgsql
-    libpq-dev
+    libpq-dev \
+# php-ext mbstring
+    libonig-dev
+
 
 COPY --from=pie /pie /usr/bin/pie
 
 RUN docker-php-ext-configure gd --enable-gd --with-webp --with-jpeg \
     && docker-php-ext-configure exif \
     && docker-php-ext-configure intl \
-    && docker-php-ext-install gd exif intl mysqli pdo_mysql zip pgsql pdo_pgsql
+    && docker-php-ext-install gd exif intl mbstring mysqli pdo_mysql zip pgsql pdo_pgsql
 
 RUN pie install xdebug/xdebug:3.6.0alpha1
 
