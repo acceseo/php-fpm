@@ -4,7 +4,7 @@ FROM wordpress:cli-3.0.1 AS wp-cli
 
 FROM ghcr.io/php/pie:1.6.4-bin AS pie
 
-FROM php:8.6.0-fpm
+FROM php:8.6.1-fpm
 
 LABEL org.opencontainers.image.title="PHP-FPM"
 LABEL org.opencontainers.image.description="Opinionated PHP-FPM container for development"
